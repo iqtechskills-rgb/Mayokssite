@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data & Business Analytics | AI Solutions Expert</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f1f5f9;
+            --text: #334155;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero .tagline {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 45px;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(245, 158, 11, 0.6);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 20px;
+            color: var(--text);
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            border-top: 5px solid var(--primary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 26px;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            font-size: 16px;
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .service-card ul {
+            margin-top: 20px;
+            padding-left: 20px;
+        }
+
+        .service-card li {
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        /* Expertise Section */
+        .expertise {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .expertise-item {
+            text-align: center;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .expertise-item:hover {
+            transform: scale(1.05);
+        }
+
+        .expertise-item h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .expertise-item p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Why Choose Section */
+        .why-choose {
+            padding: 100px 0;
+            background: var(--light);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .benefit-card h4 {
+            font-size: 22px;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .benefit-card p {
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--dark), #0f172a);
+            color: white;
+        }
+
+        .contact .section-title {
+            color: white;
+        }
+
+        .contact .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .contact-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .contact-card p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .contact-card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0e1a;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero .tagline {
+                font-size: 20px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .services-grid,
+            .expertise-grid,
+            .benefits-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">DataPro Solutions</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Transform Your Business with Data</h1>
+            <p class="tagline">Professional Data Analytics | AI Solutions | Business Intelligence</p>
+            <p>Expert data and business analyst, instructor, and mentor offering comprehensive analytics services, training, and AI solutions to drive your business forward.</p>
+            <a href="#contact" class="cta-button">Get Started Today</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">Comprehensive solutions to meet all your data and AI needs</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Data Analytics Services</h3>
+                    <p>Transform raw data into actionable insights that drive business decisions and growth.</p>
+                    <ul>
+                        <li>Business Intelligence Solutions</li>
+                        <li>Data Analysis & Reporting</li>
+                        <li>Predictive Analytics</li>
+                        <li>Dashboard Development</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💼</div>
+                    <h3>Excel, Power BI & SQL</h3>
+                    <p>Expert implementation and optimization of essential business analytics tools.</p>
+                    <ul>
+                        <li>Advanced Excel Solutions</li>
+                        <li>Power BI Dashboard Design</li>
+                        <li>SQL Database Management</li>
+                        <li>Data Automation</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3>AI Solutions & Services</h3>
+                    <p>Cutting-edge artificial intelligence implementation for modern businesses.</p>
+                    <ul>
+                        <li>AI Strategy Consulting</li>
+                        <li>Machine Learning Solutions</li>
+                        <li>AI Tool Integration</li>
+                        <li>Process Automation</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎓</div>
+                    <h3>Training & Mentorship</h3>
+                    <p>Professional instruction and guidance to build your analytics capabilities.</p>
+                    <ul>
+                        <li>Data Analytics Training</li>
+                        <li>AI & Machine Learning Courses</li>
+                        <li>One-on-One Mentorship</li>
+                        <li>Corporate Training Programs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section class="expertise" id="expertise">
+        <div class="container">
+            <h2 class="section-title">Areas of Expertise</h2>
+            <p class="section-subtitle">Specialized skills to deliver exceptional results</p>
+
+            <div class="expertise-grid">
+                <div class="expertise-item">
+                    <h3>📈 Excel</h3>
+                    <p>Advanced formulas, macros, Power Query, Power Pivot, and automation</p>
+                </div>
+
+                <div class="expertise-item">
+                    <h3>📊 Power BI</h3>
+                    <p>Interactive dashboards, DAX, data modeling, and visualization</p>
+                </div>
+
+                <div class="expertise-item">
+                    <h3>🗄️ SQL</h3>
+                    <p>Database design, queries, optimization, and data management</p>
+                </div>
+
+                <div class="expertise-item">
+                    <h3>🤖 Artificial Intelligence</h3>
+                    <p>AI strategy, implementation, and business integration</p>
+                </div>
+
+                <div class="expertise-item">
+                    <h3>💡 Business Analytics</h3>
+                    <p>Strategic insights, KPI development, and performance tracking</p>
+                </div>
+
+                <div class="expertise-item">
+                    <h3>🎯 Data Strategy</h3>
+                    <p>Data governance, architecture, and analytics roadmaps</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section class="why-choose">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us</h2>
+            <p class="section-subtitle">Your trusted partner in data transformation</p>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h4>✨ Proven Expertise</h4>
+                    <p>Years of experience delivering successful data analytics and AI solutions to businesses across industries.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <h4>🎯 Results-Driven</h4>
+                    <p>Focus on measurable outcomes that directly impact your bottom line and business objectives.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <h4>🤝 Personalized Service</h4>
+                    <p>Tailored solutions designed specifically for your unique business needs and challenges.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <h4>📚 Comprehensive Training</h4>
+                    <p>Not just implementation—we empower your team with the knowledge to succeed independently.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <h4>⚡ Fast Turnaround</h4>
+                    <p>Efficient delivery without compromising quality, getting you results when you need them.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <h4>🔒 Quality Assurance</h4>
+                    <p>Rigorous testing and validation to ensure accuracy, reliability, and excellence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Ready to transform your business with data and AI? Let's talk.</p>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Our Location</h3>
+                    <p>Plot 5, Banana Island<br>Ikoyi, Lagos<br>Nigeria</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Call Us</h3>
+                    <p><a href="tel:+2349033447788">+234 903 344 7788</a></p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email Us</h3>
+                    <p><a href="mailto:info@dataprosolutions.com">info@dataprosolutions.com</a></p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 60px;">
+                <a href="tel:+2349033447788" class="cta-button">Schedule a Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DataPro Solutions. All rights reserved. | Empowering Businesses Through Data & AI</p>
+        </div>
+    </footer>
+</body>
+</html>
